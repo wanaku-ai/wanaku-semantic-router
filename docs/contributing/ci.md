@@ -27,10 +27,12 @@ Dependabot checks Maven dependencies weekly, excluding Apache Camel dependencies
 
 ## Publishing setup
 
-Configure these repository secrets before running publishing workflows:
+Configure these secrets in GitHub environments before running publishing workflows.
 
-- `QUAY_USERNAME` and `QUAY_PASSWORD`: credentials for the container registry. The workflows build and push containers only when both secrets are set.
-- `GPG_PUBLIC_KEY`, `GPG_PRIVATE_KEY`, and `MAVEN_GPG_PASSPHRASE`: JReleaser artifact signing keys and passphrase.
+- `QUAY_USERNAME` and `QUAY_PASSWORD`: credentials for the container registry. Put them in the `publish` and `release` environments. The workflows build and push containers only when both secrets are set.
+- `GPG_PUBLIC_KEY`, `GPG_PRIVATE_KEY`, and `MAVEN_GPG_PASSPHRASE`: JReleaser artifact signing keys and passphrase. Put them in the `release` environment.
+
+Limit both environments to `main`, the `X.Y.x` release branches, and the release tags. The image and manifest jobs use `publish`. The jobs that sign artifacts use `release`.
 
 The `CONTAINER_REGISTRY` and `CONTAINER_GROUP` repository variables select the registry and the image group. They default to `quay.io` and `wanaku`. A fork can set them to publish to its own registry.
 
